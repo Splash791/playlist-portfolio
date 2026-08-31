@@ -14,7 +14,7 @@ export default function TravelPlaylistPage() {
 
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
         {travelEntries.map((entry, i) => (
-          <TravelFeedEntry key={entry.slug} entry={entry} size={i % 3 === 0 ? "lg" : "sm"} />
+          <TravelFeedEntry key={entry.slug} entry={entry} size={i % 3 === 0 ? "lg" : "md"} />
         ))}
       </div>
     </div>

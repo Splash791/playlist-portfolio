@@ -15,7 +15,7 @@ export function PlaylistCard({
   size?: "lg" | "md";
 }) {
   return (
-    <Link href={`/playlist/${slug}`} className={`group block ${size === "lg" ? "col-span-2 row-span-2" : ""}`}>
+    <Link href={`/playlist/${slug}`} className={`group block ${size === "lg" ? "col-span-2" : ""}`}>
       <CoverImage
         src={coverImage}
         alt={title}

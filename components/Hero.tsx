@@ -1,3 +1,5 @@
+import { PhotoPlaceholder } from "./PhotoPlaceholder";
+
 export function Hero({
   name,
   tagline,
@@ -13,9 +15,7 @@ export function Hero({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover" />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center border-2 border-dashed border-text-muted/40 text-text-muted">
-          [photo]
-        </div>
+        <PhotoPlaceholder className="absolute inset-0" />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
       <div className="absolute bottom-6 left-6 flex items-center gap-4">

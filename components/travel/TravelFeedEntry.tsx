@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CoverImage } from "@/components/CoverImage";
 import type { TravelEntry } from "@/content/travel";
 
-export function TravelFeedEntry({ entry, size }: { entry: TravelEntry; size: "lg" | "sm" }) {
+export function TravelFeedEntry({ entry, size }: { entry: TravelEntry; size: "lg" | "md" }) {
   const [open, setOpen] = useState(false);
   const isLong = entry.story.length > 140;
 

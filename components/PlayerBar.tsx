@@ -10,7 +10,7 @@ export function PlayerBar() {
       </div>
       <div className="flex items-center gap-4 text-text-muted">
         <button type="button" aria-label="Previous" disabled className="opacity-40">
-          &#9198;
+          &#9198;&#xFE0E;
         </button>
         <button
           type="button"
@@ -20,7 +20,7 @@ export function PlayerBar() {
           &#9654;
         </button>
         <button type="button" aria-label="Next" disabled className="opacity-40">
-          &#9197;
+          &#9197;&#xFE0E;
         </button>
       </div>
     </footer>
