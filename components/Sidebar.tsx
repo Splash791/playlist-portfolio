@@ -9,7 +9,7 @@ export function Sidebar() {
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col gap-6 border-r border-text-muted/20 bg-bg-elevated p-6">
+    <aside className="flex h-full w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r border-text-muted/20 bg-bg-elevated p-6">
       <Link href="/" className="text-lg font-semibold text-text-primary">
         Tyler Quach
       </Link>
