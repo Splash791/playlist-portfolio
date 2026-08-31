@@ -8,6 +8,8 @@ import type { PlaylistMeta } from "@/content/playlists";
 export function slugify(value: string): string {
   return value
     .toLowerCase()
+    .replace(/\+/g, "p")
+    .replace(/#/g, "sharp")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
@@ -19,7 +21,7 @@ export function sortedProjects(items: Project[]): Project[] {
   });
 }
 
-export function getLatestProject(items: Project[]): Project {
+export function getLatestProject(items: Project[]): Project | undefined {
   return [...items].sort((a, b) => b.sortDate.localeCompare(a.sortDate))[0];
 }
 

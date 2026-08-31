@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { PlaylistCard } from "@/components/PlaylistCard";
 import { TrackRow } from "@/components/TrackRow";
 import { projects } from "@/content/projects";
 import { experienceEntries } from "@/content/experience";
 import { PLAYLISTS } from "@/content/playlists";
+import { profile } from "@/content/profile";
 import { getLatestProject, getTopTracks, getTrackCount } from "@/lib/content-helpers";
 
 export default function Home() {
@@ -12,36 +14,36 @@ export default function Home() {
 
   return (
     <div className="space-y-12">
-      <Hero
-        name="Tyler Quach"
-        tagline="[MOCK: one-line tagline, e.g. 'CS student building things that work.']"
-        imageSrc=""
-      />
+      <Hero name={profile.name} tagline={profile.tagline} imageSrc="" />
 
-      <section>
-        <h2 className="mb-4 text-lg font-semibold text-text-primary">Latest Release</h2>
-        <a
-          href={`/playlist/projects#${latest.slug}`}
-          className="block max-w-md rounded-xl border border-text-muted/20 bg-bg-elevated p-4 transition hover:border-accent"
-        >
-          <p className="text-sm text-text-muted">{latest.dateRange}</p>
-          <p className="text-xl font-medium text-text-primary">{latest.title}</p>
-          <p className="text-text-muted">{latest.oneLiner}</p>
-        </a>
-      </section>
+      {latest && (
+        <section>
+          <h2 className="mb-4 text-lg font-semibold text-text-primary">Latest Release</h2>
+          <Link
+            href={`/playlist/projects#${latest.slug}`}
+            className="block max-w-md rounded-xl border border-text-muted/20 bg-bg-elevated p-4 transition hover:border-accent"
+          >
+            <p className="text-sm text-text-muted">{latest.dateRange}</p>
+            <p className="text-xl font-medium text-text-primary">{latest.title}</p>
+            <p className="text-text-muted">{latest.oneLiner}</p>
+          </Link>
+        </section>
+      )}
 
-      <section>
-        <h2 className="mb-4 text-lg font-semibold text-text-primary">Top Tracks</h2>
-        <div>
-          {topTracks.map((track, i) => (
-            <TrackRow key={track.href} index={i + 1} title={track.title} subtitle={track.subtitle} coverImage={track.coverImage}>
-              <a href={track.href} className="text-sm text-accent">
-                Go to full entry
-              </a>
-            </TrackRow>
-          ))}
-        </div>
-      </section>
+      {topTracks.length > 0 && (
+        <section>
+          <h2 className="mb-4 text-lg font-semibold text-text-primary">Top Tracks</h2>
+          <div>
+            {topTracks.map((track, i) => (
+              <TrackRow key={track.href} index={i + 1} title={track.title} subtitle={track.subtitle} coverImage={track.coverImage}>
+                <Link href={track.href} className="text-sm text-accent">
+                  Go to full entry
+                </Link>
+              </TrackRow>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section>
         <h2 className="mb-4 text-lg font-semibold text-text-primary">Playlists</h2>

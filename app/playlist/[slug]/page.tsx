@@ -14,6 +14,12 @@ function isKnownSlug(slug: string): slug is KnownSlug {
   return (KNOWN_SLUGS as readonly string[]).includes(slug);
 }
 
+export function generateStaticParams() {
+  return KNOWN_SLUGS.map((slug) => ({ slug }));
+}
+
+export const dynamicParams = false;
+
 export default function PlaylistPage({ params }: { params: { slug: string } }) {
   if (!isKnownSlug(params.slug)) {
     notFound();
@@ -86,25 +92,39 @@ export default function PlaylistPage({ params }: { params: { slug: string } }) {
           ))}
 
         {params.slug === "skills" &&
-          Object.entries(groupSkillsByCategory(skills)).map(([category, items]) => (
-            <div key={category} className="mb-6">
-              <h2 className="mb-2 text-sm uppercase tracking-wide text-text-muted">{category}</h2>
-              {items.map((skill, i) => (
-                <TrackRow key={skill.name} id={slugify(skill.name)} index={i + 1} title={skill.name} subtitle={category} coverImage="">
-                  {skill.proficiency ? (
-                    <div className="flex gap-1">
-                      {Array.from({ length: 5 }).map((_, idx) => (
-                        <span
-                          key={idx}
-                          className={`h-2 w-2 rounded-full ${idx < skill.proficiency! ? "bg-accent" : "bg-text-muted/30"}`}
-                        />
-                      ))}
-                    </div>
-                  ) : null}
-                </TrackRow>
-              ))}
-            </div>
-          ))}
+          (() => {
+            const grouped = groupSkillsByCategory(skills);
+            let runningIndex = 0;
+            return Object.entries(grouped).map(([category, items]) => (
+              <div key={category} className="mb-6">
+                <h2 className="mb-2 text-sm uppercase tracking-wide text-text-muted">{category}</h2>
+                {items.map((skill) => {
+                  runningIndex += 1;
+                  return (
+                    <TrackRow
+                      key={skill.name}
+                      id={slugify(skill.name)}
+                      index={runningIndex}
+                      title={skill.name}
+                      subtitle=""
+                      coverImage=""
+                    >
+                      {skill.proficiency ? (
+                        <div className="flex gap-1">
+                          {Array.from({ length: 5 }).map((_, idx) => (
+                            <span
+                              key={idx}
+                              className={`h-2 w-2 rounded-full ${idx < skill.proficiency! ? "bg-accent" : "bg-text-muted/30"}`}
+                            />
+                          ))}
+                        </div>
+                      ) : null}
+                    </TrackRow>
+                  );
+                })}
+              </div>
+            ));
+          })()}
       </div>
     </div>
   );

@@ -25,7 +25,11 @@ describe("getLatestProject", () => {
   it("returns the project with the most recent sortDate", () => {
     const latest = getLatestProject(projects);
     const maxSortDate = projects.reduce((max, p) => (p.sortDate > max ? p.sortDate : max), "");
-    expect(latest.sortDate).toBe(maxSortDate);
+    expect(latest?.sortDate).toBe(maxSortDate);
+  });
+
+  it("returns undefined when given an empty array", () => {
+    expect(getLatestProject([])).toBeUndefined();
   });
 });
 
@@ -44,8 +48,8 @@ describe("getTrackCount", () => {
 });
 
 describe("getTopItemsForPlaylist", () => {
-  it("returns at most 3 items", () => {
-    expect(getTopItemsForPlaylist("experience").length).toBeLessThanOrEqual(3);
+  it("caps skills (10 entries) at 3 items", () => {
+    expect(getTopItemsForPlaylist("skills").length).toBe(3);
   });
 });
 
@@ -55,10 +59,24 @@ describe("getTopTracks", () => {
     expect(items.length).toBeGreaterThan(0);
     expect(items.length).toBeLessThanOrEqual(6);
   });
+
+  it("includes at least one project-sourced and one experience-sourced item", () => {
+    const items = getTopTracks(projects, experienceEntries);
+    expect(items.some((item) => item.href.includes("/playlist/projects#"))).toBe(true);
+    expect(items.some((item) => item.href.includes("/playlist/experience#"))).toBe(true);
+  });
 });
 
 describe("slugify", () => {
   it("lowercases and hyphenates", () => {
     expect(slugify("Next.js")).toBe("next-js");
+  });
+
+  it("maps + to p, avoiding collisions like C++", () => {
+    expect(slugify("C++")).toBe("cpp");
+  });
+
+  it("maps # to sharp, avoiding collisions like C#", () => {
+    expect(slugify("C#")).toBe("csharp");
   });
 });
