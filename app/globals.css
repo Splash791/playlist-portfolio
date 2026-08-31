@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #14110d;
+  --bg-elevated: #1e1a15;
+  --bg-light: #f6efe4;
+  --text-primary: #f3ede2;
+  --text-muted: #a89e8d;
+  --accent: #e0703a;
+  --accent-hover: #ec8355;
+  --success: #7fb896;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
