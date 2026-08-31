@@ -15,7 +15,8 @@ export const travelEntries: TravelEntry[] = [
     dateRange: "[MOCK: March 2025]",
     coordinates: [35.0116, 135.7681],
     coverPhoto: "",
-    story: "[MOCK: A short first-person story about this trip. Replace with Tyler's real writing and photos.]",
+    story:
+      "[MOCK: A longer first-person story about this trip — the kind of paragraph Tyler will replace with something real: what the trip was for, one specific memory that stuck, and how it changed the way he thinks about travel. Replace with Tyler's real writing and photos.]",
   },
   {
     slug: "mock-lisbon",
